@@ -7,6 +7,8 @@ package server;
 import interfaces.CalculatorInterface;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -14,31 +16,50 @@ import java.rmi.server.UnicastRemoteObject;
  */
 public class CalculatorImpl extends UnicastRemoteObject implements CalculatorInterface {
 
+    private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
     public CalculatorImpl() throws RemoteException {
         super();
     }
 
+    private void log(String message) {
+        System.out.println("[" + LocalDateTime.now().format(formatter) + "] " + message);
+    }
+
     @Override
     public double add(double a, double b) throws RemoteException {
-        return a + b;
+        log("🧮Addition demandée : " + a + " + " + b);
+        double result = a + b;
+        log("Résultat : " + result);
+        return result;
     }
 
     @Override
     public double subtract(double a, double b) throws RemoteException {
-        return a - b;
+        log("Soustraction demandée : " + a + " - " + b);
+        double result = a - b;
+        log("Résultat : " + result);
+        return result;
     }
 
     @Override
     public double multiply(double a, double b) throws RemoteException {
-        return a * b;
+        log("Multiplication demandée : " + a + " * " + b);
+        double result = a * b;
+        log("Résultat : " + result);
+        return result;
     }
 
     @Override
     public double divide(double a, double b) throws RemoteException {
+        log("Division demandée : " + a + " / " + b);
         if (b == 0) {
-            throw new RemoteException("Division par zero");
+            log("Erreur : division par zéro !");
+            throw new RemoteException("Division par zéro interdite !");
         }
-        return a / b;
+        double result = a / b;
+        log("Résultat : " + result);
+        return result;
     }
 
 }
