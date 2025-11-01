@@ -1,0 +1,5 @@
+com/stevecompany/calculateurrmi/CalculateurRMI.class
+interfaces/CalculatorInterface.class
+server/CalculatorImpl.class
+client/ClientMain.class
+server/ServerMain.class
